@@ -54,7 +54,7 @@ These are what the phone did, and they differ from what most guides say.
 
 ## Development
 
-`just` lists the recipes. `just verify` runs the same checks as CI, and `just install-pre` sets up the [prek](https://prek.j178.dev) hooks. `just tap` and `just state` toggle the tile and print the settings from adb, and `just appfunction <name> [json]` calls an AppFunction the way an assistant would. A locked phone holds a custom tile's tap until it is unlocked, so `just tap` stops there and asks.
+`just` lists the recipes. `just verify` runs the same checks as CI, including the unit tests for the bedtime rules, and `just install-pre` sets up the [prek](https://prek.j178.dev) hooks. `just tap` and `just state` toggle the tile and print the settings from adb, and `just appfunction <name> [json]` calls an AppFunction the way an assistant would. A locked phone holds a custom tile's tap until it is unlocked, so `just tap` stops there and asks.
 
 ## License
 

@@ -63,7 +63,7 @@ clean:
 # Full local gate: lint, Android Lint and both builds, matching CI
 [group('test')]
 verify:
-    {{ gradle }} lintAll :app:lintDebug :app:assembleDebug :app:assembleRelease --no-daemon
+    {{ gradle }} lintAll :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --no-daemon
 
 # List connected adb devices, including wireless ones
 [group('device')]

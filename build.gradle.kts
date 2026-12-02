@@ -1,8 +1,3 @@
-// AGP 9's built-in Kotlin would otherwise compile with whatever Kotlin it bundles. Pin ours so the
-// compose compiler plugin, which must match exactly, stays aligned. A literal because the version
-// catalog isn't available this early; keep in sync with `kotlin` in gradle/libs.versions.toml.
-buildscript { dependencies { classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0") } }
-
 plugins {
   alias(libs.plugins.android.application) apply false
   // No kotlin.android: AGP 9's built-in Kotlin errors on a duplicate `kotlin` extension.

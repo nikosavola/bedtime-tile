@@ -54,8 +54,14 @@ android {
 
   buildFeatures { compose = true }
 
-  lint { abortOnError = true }
+  lint {
+    warningsAsErrors = true
+    // Dependabot owns version bumps.
+    disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+  }
 }
+
+kotlin { compilerOptions { allWarningsAsErrors = true } }
 
 dependencies {
   implementation(platform(libs.compose.bom))

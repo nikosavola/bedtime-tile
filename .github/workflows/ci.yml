@@ -37,6 +37,8 @@ jobs:
         run: ./gradlew lintAll --no-daemon
       - name: Run Android Lint
         run: ./gradlew :app:lintDebug --no-daemon
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
       - name: Assemble debug and release
         run: ./gradlew :app:assembleDebug :app:assembleRelease --no-daemon
       - name: Upload lint report on failure
