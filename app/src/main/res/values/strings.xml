@@ -7,6 +7,8 @@
     <string name="tile_off">Off</string>
     <string name="app_functions_description">Turn bedtime mode on or off and check whether it is on.</string>
 
+    <string name="problem_not_allowed">The app is not allowed to change these settings yet. Open Bedtime Tile to set it up.</string>
+    <string name="problem_refused">Android refused one of the settings.</string>
     <string name="setup_subtitle">Setup</string>
     <string name="setup_intro">Bedtime mode turns off vibration and haptics, and turns on Extra Dim. Android asks you to allow each part once.</string>
     <string name="setup_allowed">Allowed</string>

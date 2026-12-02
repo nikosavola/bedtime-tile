@@ -6,28 +6,25 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import fi.nikosavola.bedtimetile.bedtime.Problem
+import fi.nikosavola.bedtimetile.bedtime.bedtimeController
 
 class BedtimeTileService : TileService() {
   override fun onStartListening() = refresh()
 
   override fun onClick() {
-    if (!BedtimeMode.canSilence(this) && !BedtimeMode.canDim(this)) {
-      openSetup()
-      return
-    }
-    BedtimeMode.toggle(this)
-    refresh()
+    if (bedtimeController().toggle().problem == Problem.NotAllowed) openSetup() else refresh()
   }
 
   private fun refresh() {
     val tile = qsTile ?: return
-    val on = BedtimeMode.isActive(this)
-    tile.state = if (on) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+    val bedtime = bedtimeController().current()
+    tile.state = if (bedtime.active) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
     tile.subtitle =
       getString(
         when {
-          !on -> R.string.tile_off
-          BedtimeMode.isDimmed(this) -> R.string.tile_on
+          !bedtime.active -> R.string.tile_off
+          bedtime.dimmed -> R.string.tile_on
           else -> R.string.tile_on_no_dim
         },
       )

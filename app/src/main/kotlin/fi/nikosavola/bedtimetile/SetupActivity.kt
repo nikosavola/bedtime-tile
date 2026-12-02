@@ -15,8 +15,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import fi.nikosavola.bedtimetile.bedtime.bedtimeController
 import fi.nikosavola.bedtimetile.ui.BedtimeTheme
 import fi.nikosavola.bedtimetile.ui.SetupActions
 import fi.nikosavola.bedtimetile.ui.SetupScreen
@@ -34,23 +37,28 @@ class SetupActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
-    state = currentState()
     val actions = SetupActions(::openWriteSettings, ::copyCommand, ::addTile)
-    setContent { BedtimeTheme { SetupScreen(state, grantCommand, actions) } }
+    setContent {
+      BedtimeTheme {
+        // The permissions change outside the app, in Settings or from a shell.
+        var state by remember { mutableStateOf(currentState()) }
+        LifecycleResumeEffect(Unit) {
+          state = currentState()
+          onPauseOrDispose {}
+        }
+        SetupScreen(state, grantCommand, actions)
+      }
+    }
   }
 
-  // The permissions change outside the app, in Settings or from a shell.
-  override fun onResume() {
-    super.onResume()
-    state = currentState()
-  }
-
-  private fun currentState() =
-    SetupState(
-      canSilence = BedtimeMode.canSilence(this),
-      canDim = BedtimeMode.canDim(this),
+  private fun currentState(): SetupState {
+    val bedtime = bedtimeController()
+    return SetupState(
+      canSilence = bedtime.canSilence(),
+      canDim = bedtime.canDim(),
       canAddTile = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
     )
+  }
 
   private fun openWriteSettings() {
     startActivity(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri()))

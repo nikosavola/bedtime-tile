@@ -63,7 +63,11 @@ dependencies {
   implementation(libs.compose.ui)
   implementation(libs.compose.ui.tooling.preview)
   implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.lifecycle.runtime.compose)
   debugImplementation(libs.compose.ui.tooling)
+
+  testImplementation(libs.junit)
+  testImplementation(libs.kotlin.test)
 
   implementation(libs.androidx.appfunctions)
   ksp(libs.androidx.appfunctions.compiler)

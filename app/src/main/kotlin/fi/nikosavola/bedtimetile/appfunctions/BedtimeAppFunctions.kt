@@ -1,12 +1,15 @@
 package fi.nikosavola.bedtimetile.appfunctions
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionSerializable
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
-import fi.nikosavola.bedtimetile.BedtimeMode
+import fi.nikosavola.bedtimetile.bedtime.Outcome
+import fi.nikosavola.bedtimetile.bedtime.bedtimeController
+import fi.nikosavola.bedtimetile.bedtime.message
 
 /** Whether bedtime mode is on. */
 @AppFunctionSerializable(isDescribedByKDoc = true)
@@ -57,12 +60,11 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
    * reads state and changes nothing.
    */
   @AppFunctionDeclaration(isDescribedByKDoc = true)
-  internal fun getBedtimeStatus(): BedtimeStatus =
-    BedtimeStatus(
-      active = BedtimeMode.isActive(applicationContext),
-      dimmed = BedtimeMode.isDimmed(applicationContext),
-      vibrationOn = BedtimeMode.vibrationOn(applicationContext),
-    )
+  internal fun getBedtimeStatus(): BedtimeStatus {
+    val bedtime = bedtimeController()
+    val state = bedtime.current()
+    return BedtimeStatus(state.active, state.dimmed, bedtime.vibrationOn())
+  }
 
   /**
    * Turns bedtime mode on or off.
@@ -76,7 +78,7 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
    */
   @AppFunctionDeclaration(isDescribedByKDoc = true)
   internal fun setBedtimeMode(enabled: Boolean): BedtimeResult =
-    BedtimeMode.set(applicationContext, enabled).toResult(enabled)
+    bedtimeController().set(enabled).toResult(this, enabled)
 
   /**
    * Switches bedtime mode to the other state, the same as tapping the Bedtime tile.
@@ -85,15 +87,16 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
    */
   @AppFunctionDeclaration(isDescribedByKDoc = true)
   internal fun toggleBedtimeMode(): BedtimeResult {
-    val wanted = !BedtimeMode.isActive(applicationContext)
-    return BedtimeMode.set(applicationContext, wanted).toResult(wanted)
+    val bedtime = bedtimeController()
+    val wanted = !bedtime.current().active
+    return bedtime.set(wanted).toResult(this, wanted)
   }
 }
 
-private fun BedtimeMode.Outcome.toResult(wanted: Boolean) =
+private fun Outcome.toResult(context: Context, wanted: Boolean) =
   BedtimeResult(
     applied = problem == null && active == wanted,
     active = active,
     dimmed = dimmed,
-    problem = problem,
+    problem = problem?.message(context),
   )
