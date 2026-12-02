@@ -3,6 +3,7 @@ plugins {
   alias(libs.plugins.ktfmt) apply false
   alias(libs.plugins.ktlint) apply false
   alias(libs.plugins.detekt) apply false
+  alias(libs.plugins.ksp) apply false
 }
 
 // On the root project too, so ktfmtFormat/ktfmtCheck cover this file and settings.gradle.kts.

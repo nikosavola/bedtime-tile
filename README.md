@@ -11,6 +11,10 @@ Android has a tile for Extra Dim but none for "Use vibration & haptics", and Do 
 
 Tested on a Pixel 8 Pro running Android 17.
 
+## Assistant actions
+
+On Android 16 and newer the app also offers three [AppFunctions](https://developer.android.com/ai/appfunctions), so a system assistant can check and change bedtime mode without the tile. `getBedtimeStatus` reports whether bedtime mode is on, `setBedtimeMode` turns it on or off, and `toggleBedtimeMode` flips it like a tap on the tile. They share the tile's code, so the two never disagree, and they work while the phone is locked.
+
 ## Install
 
 You need the Android SDK, adb and [just](https://github.com/casey/just). Gradle fetches its own JDK 21.
@@ -52,7 +56,7 @@ These are what the phone did, and they differ from what most guides say.
 
 ## Development
 
-`just` lists the recipes. `just verify` runs the same checks as CI, and `just install-pre` sets up the [prek](https://prek.j178.dev) hooks. `just tap` and `just state` toggle the tile and print the settings from adb, which is handy for checking a change on a device.
+`just` lists the recipes. `just verify` runs the same checks as CI, and `just install-pre` sets up the [prek](https://prek.j178.dev) hooks. `just tap` and `just state` toggle the tile and print the settings from adb, and `just appfunction <name> [json]` calls an AppFunction the way an assistant would. A locked phone holds a custom tile's tap until it is unlocked, so `just tap` stops there and asks.
 
 ## License
 

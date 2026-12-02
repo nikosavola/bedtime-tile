@@ -1,13 +1,25 @@
 [versions]
 agp = "9.5.3"
 
+# The assistant-facing actions. A KSP processor, so its version has to be one whose embedded Kotlin
+# can read this module's metadata.
+androidx-appfunctions = "1.0.0"
+ksp = "2.3.14"
+kotlinx-coroutines = "1.11.0"
+
 # Gradle *plugin* versions; ktfmt is the formatting authority, ktlint and detekt the linters.
 ktfmt = "0.29.0"
 ktlint = "14.2.0"
 detekt = "2.0.0-alpha.7"
+
+[libraries]
+androidx-appfunctions = { group = "androidx.appfunctions", name = "appfunctions", version.ref = "androidx-appfunctions" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+androidx-appfunctions-compiler = { group = "androidx.appfunctions", name = "appfunctions-compiler", version.ref = "androidx-appfunctions" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

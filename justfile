@@ -111,17 +111,33 @@ state:
     @echo "vibrate_on: $({{ adb_s }} shell settings get system vibrate_on)"
     @echo "haptic_feedback_enabled: $({{ adb_s }} shell settings get system haptic_feedback_enabled)"
 
-# Tap the tile from adb. click-tile only lands reliably on a freshly opened panel
+# Tap the tile from adb. click-tile only lands reliably on a freshly opened panel, and a locked
+# phone holds a custom tile's tap until it is unlocked, so this stops there instead.
 [group('device')]
 tap:
-    {{ adb_s }} shell cmd statusbar collapse
+    #!/usr/bin/env bash
+    set -euo pipefail
+    adb=({{ adb_s }})
+    "${adb[@]}" shell input keyevent KEYCODE_WAKEUP
+    if "${adb[@]}" shell dumpsys window | grep -q 'isKeyguardShowing=true'; then
+      echo "The phone is locked. Unlock it, then run just tap again." >&2
+      exit 1
+    fi
+    "${adb[@]}" shell cmd statusbar collapse
     sleep 1
-    {{ adb_s }} shell cmd statusbar expand-settings
+    "${adb[@]}" shell cmd statusbar expand-settings
     sleep 3
-    {{ adb_s }} shell cmd statusbar click-tile {{ tile }}
+    "${adb[@]}" shell cmd statusbar click-tile {{ tile }}
     sleep 2
-    {{ adb_s }} shell cmd statusbar collapse
-    @just state
+    "${adb[@]}" shell cmd statusbar collapse
+    just state
+
+# Call one of the AppFunctions, e.g. `just appfunction setBedtimeMode '{"enabled":true}'`
+[group('device')]
+appfunction function params='{}':
+    {{ adb_s }} shell cmd app_function execute-app-function --package {{ package }} \
+        --function '{{ package }}.appfunctions.BedtimeAppFunctions#{{ function }}' \
+        --parameters "'{{ params }}'" --brief-yaml
 
 # Stream logcat filtered to crashes and the tile's own log tag
 [group('device')]

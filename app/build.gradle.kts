@@ -1,4 +1,7 @@
-plugins { alias(libs.plugins.android.application) }
+plugins {
+  alias(libs.plugins.android.application)
+  alias(libs.plugins.ksp)
+}
 
 android {
   namespace = "fi.nikosavola.bedtimetile"
@@ -26,4 +29,11 @@ android {
   }
 
   lint { abortOnError = true }
+}
+
+dependencies {
+  implementation(libs.androidx.appfunctions)
+  ksp(libs.androidx.appfunctions.compiler)
+  // The generated service is written against coroutines, which appfunctions only brings at runtime.
+  implementation(libs.kotlinx.coroutines.android)
 }
