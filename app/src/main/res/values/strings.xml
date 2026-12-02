@@ -3,6 +3,21 @@
     <string name="app_name">Bedtime Tile</string>
     <string name="tile_label">Bedtime</string>
     <string name="tile_on">Dim, no haptics</string>
+    <string name="tile_on_no_dim">No haptics</string>
     <string name="tile_off">Off</string>
     <string name="app_functions_description">Turn bedtime mode on or off and check whether it is on.</string>
+
+    <string name="setup_intro">Bedtime mode turns off vibration and haptics, and turns on Extra Dim. Android asks you to allow each part once.</string>
+    <string name="setup_allowed">Allowed</string>
+    <string name="setup_not_allowed">Not allowed yet</string>
+    <string name="setup_silence_title">Vibration and haptics</string>
+    <string name="setup_silence_body">Needs \"Modify system settings\", which you can switch on in Settings.</string>
+    <string name="setup_open_write_settings">Open settings</string>
+    <string name="setup_dim_title">Extra Dim</string>
+    <string name="setup_dim_body">Android only lets a shell grant this one, so there is no switch for it in Settings. Run the command below once, from a computer with adb, or on the phone with Wireless debugging and an app like LADB or Termux. Until then bedtime mode only turns vibration off.</string>
+    <string name="setup_copy_command">Copy command</string>
+    <string name="setup_copied">Copied</string>
+    <string name="setup_tile_title">Quick Settings tile</string>
+    <string name="setup_tile_body">Tap the tile to turn bedtime mode on and off. Long-press it to come back here.</string>
+    <string name="setup_add_tile">Add the tile</string>
 </resources>

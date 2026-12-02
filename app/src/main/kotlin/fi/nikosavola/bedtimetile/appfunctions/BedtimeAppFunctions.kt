@@ -11,8 +11,13 @@ import fi.nikosavola.bedtimetile.BedtimeMode
 /** Whether bedtime mode is on. */
 @AppFunctionSerializable(isDescribedByKDoc = true)
 data class BedtimeStatus(
-  /** True when bedtime mode is on: Extra Dim was turned on and vibration and haptics are off. */
+  /** True when bedtime mode is on: vibration and haptics are off. */
   val active: Boolean,
+  /**
+   * True when bedtime mode also turned Extra Dim on. It stays off when the app was not given the
+   * permission for it.
+   */
+  val dimmed: Boolean = false,
   /**
    * The phone's "Use vibration & haptics" switch right now. Null where Android does not let apps
    * read it.
@@ -27,6 +32,8 @@ data class BedtimeResult(
   val applied: Boolean,
   /** Whether bedtime mode is on after the call. */
   val active: Boolean,
+  /** Whether bedtime mode turned Extra Dim on. */
+  val dimmed: Boolean = false,
   /** Why nothing changed, usually missing permissions. Null when the change went through. */
   val problem: String? = null,
 )
@@ -53,16 +60,17 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
   internal fun getBedtimeStatus(): BedtimeStatus =
     BedtimeStatus(
       active = BedtimeMode.isActive(applicationContext),
+      dimmed = BedtimeMode.isDimmed(applicationContext),
       vibrationOn = BedtimeMode.vibrationOn(applicationContext),
     )
 
   /**
    * Turns bedtime mode on or off.
    *
-   * On turns on Extra Dim and turns off vibration and haptics. Off brings vibration and haptics
-   * back to how they were and leaves Extra Dim as it is. Use this for "get my phone ready for bed",
-   * "turn on bedtime mode" or "turn vibration back on". Asking for the state it is already in
-   * changes nothing.
+   * On turns off vibration and haptics, and turns on Extra Dim where the app is allowed to. Off
+   * brings vibration and haptics back to how they were and leaves Extra Dim as it is. Use this for
+   * "get my phone ready for bed", "turn on bedtime mode" or "turn vibration back on". Asking for
+   * the state it is already in changes nothing.
    *
    * @param enabled true to turn bedtime mode on, false to turn it off.
    */
@@ -83,4 +91,9 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
 }
 
 private fun BedtimeMode.Outcome.toResult(wanted: Boolean) =
-  BedtimeResult(applied = problem == null && active == wanted, active = active, problem = problem)
+  BedtimeResult(
+    applied = problem == null && active == wanted,
+    active = active,
+    dimmed = dimmed,
+    problem = problem,
+  )

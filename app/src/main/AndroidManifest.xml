@@ -17,6 +17,20 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher"
         tools:ignore="DataExtractionRules">
+        <activity
+            android:name=".SetupActivity"
+            android:exported="true"
+            android:theme="@style/Theme.BedtimeTile">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Long-pressing the tile opens this screen. -->
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".BedtimeTileService"
             android:exported="true"

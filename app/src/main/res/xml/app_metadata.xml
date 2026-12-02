@@ -9,5 +9,6 @@
     - Use 'toggleBedtimeMode' only when the user asks to toggle without saying which way.
     Constraints:
     - Everything is reversible. Turning bedtime mode off restores vibration and haptics but leaves Extra Dim as it is.
-    - The app needs two permissions granted once over adb. Without them every change fails and says so in 'problem'."
+    - Turning Extra Dim on needs a permission the user grants once from a shell. Without it bedtime mode only turns vibration and haptics off, and 'dimmed' is false.
+    - Without any permission every change fails and says so in 'problem'."
     appfn:displayDescription="@string/app_functions_description" />
