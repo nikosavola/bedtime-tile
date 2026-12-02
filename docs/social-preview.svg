@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title">
+  <title id="title">Bedtime Tile: dim the screen, silence the buzz. One tap.</title>
+  <rect width="1280" height="640" fill="#20244A"/>
+  <g transform="translate(27 106) scale(4.3)">
+  <path d="M52.3 36.81A17.28 17.28 0 1 0 70.52 59.07A14.4 14.4 0 0 1 52.3 36.81Z" fill="#F2D7A0"/>
+  <path d="M74.78 42A24 24 0 0 1 74.78 66M33.22 66A24 24 0 0 1 33.22 42" fill="none" stroke="#8E95CC" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M79.98 39A30 30 0 0 1 79.98 69M28.02 69A30 30 0 0 1 28.02 39" fill="none" stroke="#8E95CC" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.55"/>
+  </g>
+  <text x="520" y="290" fill="#F4F3F8" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif" font-size="92" font-weight="600" letter-spacing="-2">Bedtime Tile</text>
+  <text x="524" y="352" fill="#C9CCEA" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif" font-size="34">Dim the screen, silence the buzz. One tap.</text>
+  <text x="524" y="430" fill="#8E95CC" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif" font-size="26">A Quick Settings tile and AppFunctions for Android</text>
+</svg>
