@@ -1,6 +1,7 @@
 package fi.nikosavola.bedtimetile.ui
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +39,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import fi.nikosavola.bedtimetile.R
 
@@ -237,7 +238,7 @@ private fun StatusBadge(allowed: Boolean) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ExpressiveButton(
-  label: Int,
+  @StringRes label: Int,
   @DrawableRes icon: Int,
   onClick: () -> Unit,
   tonal: Boolean = false,
@@ -276,13 +277,23 @@ private fun ExpressiveButton(
   }
 }
 
-@Preview(showBackground = true)
+private const val GRANT_COMMAND =
+  "adb shell pm grant fi.nikosavola.bedtimetile android.permission.WRITE_SECURE_SETTINGS"
+
+@PreviewLightDark
 @Composable
-private fun SetupScreenPreview() {
+private fun SetupScreenNeedsSetupPreview() = SetupScreenPreview(canSilence = false, canDim = false)
+
+@PreviewLightDark
+@Composable
+private fun SetupScreenReadyPreview() = SetupScreenPreview(canSilence = true, canDim = true)
+
+@Composable
+private fun SetupScreenPreview(canSilence: Boolean, canDim: Boolean) {
   BedtimeTheme {
     SetupScreen(
-      SetupState(canSilence = true, canDim = false, canAddTile = true),
-      "adb shell pm grant fi.nikosavola.bedtimetile android.permission.WRITE_SECURE_SETTINGS",
+      SetupState(canSilence, canDim, canAddTile = true),
+      GRANT_COMMAND,
       SetupActions({}, {}, {}),
     )
   }
