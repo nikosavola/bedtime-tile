@@ -25,7 +25,7 @@ repos:
       - id: check-xml
         priority: 20
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.2
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2
         priority: 20
@@ -66,7 +66,7 @@ repos:
       - id: actionlint
         priority: 20
   - repo: https://github.com/woodruffw/zizmor-pre-commit
-    rev: v1.28.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
         priority: 20
