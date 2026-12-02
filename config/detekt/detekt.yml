@@ -8,3 +8,9 @@ comments:
     active: false
   UndocumentedPublicProperty:
     active: false
+naming:
+  active: true
+  # Composables are PascalCase by Compose convention, so allow an uppercase first letter.
+  FunctionNaming:
+    active: true
+    functionPattern: '[a-zA-Z][a-zA-Z0-9]*'

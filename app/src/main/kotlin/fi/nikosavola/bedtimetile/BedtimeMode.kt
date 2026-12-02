@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import android.service.quicksettings.TileService
 import android.util.Log
+import androidx.core.content.edit
 
 /** Bedtime on or off, shared by the Quick Settings tile, the setup screen and the AppFunctions. */
 object BedtimeMode {
@@ -68,13 +69,15 @@ object BedtimeMode {
         VIBRATION_KEYS.forEach { Settings.System.putInt(cr, it, 0) }
         val dim = canDim(context)
         if (dim) Settings.Secure.putInt(cr, EXTRA_DIM, 1)
-        val editor = prefs.edit()
-        baseline.forEach { (key, value) -> editor.putInt(key, value) }
-        editor.putBoolean(DIMMED, dim).putBoolean(ACTIVE, true).apply()
+        prefs.edit {
+          baseline.forEach { (key, value) -> putInt(key, value) }
+          putBoolean(DIMMED, dim)
+          putBoolean(ACTIVE, true)
+        }
       } else {
         // Extra Dim is left as it is: apps can't read it on Android 17, so there is no baseline.
         VIBRATION_KEYS.forEach { Settings.System.putInt(cr, it, prefs.getInt(it, 1)) }
-        prefs.edit().putBoolean(ACTIVE, false).apply()
+        prefs.edit { putBoolean(ACTIVE, false) }
       }
       null
     } catch (e: IllegalArgumentException) {

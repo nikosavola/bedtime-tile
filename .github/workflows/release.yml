@@ -27,7 +27,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4
         with:
-          packages: 'platforms;android-37.0 build-tools;37.0.0'
+          packages: 'platforms;android-37.2 build-tools;37.0.0'
       - name: Fail early when the signing key is missing
         # Without it the build still succeeds, with an unsigned APK, which must not be what gets
         # attached to a release.

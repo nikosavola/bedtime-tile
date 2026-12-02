@@ -34,6 +34,8 @@ ktlint_standard_spacing-between-declarations-with-comments = disabled
 ktlint_standard_import-ordering = disabled
 # ktfmt keeps a short annotated declaration on one line; ktlint wants the annotation on its own.
 ktlint_standard_annotation = disabled
+# Composables are PascalCase by Compose convention, not camelCase.
+ktlint_standard_function-naming = disabled
 
 [*.{yml,yaml,toml}]
 indent_size = 2

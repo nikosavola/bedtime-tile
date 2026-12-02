@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
+  alias(libs.plugins.compose.compiler)
   alias(libs.plugins.ksp)
 }
 
@@ -13,7 +14,8 @@ val keystoreProperties =
 
 android {
   namespace = "fi.nikosavola.bedtimetile"
-  compileSdk = 37
+  // 37.2 because Compose UI 1.13 compiles against the 37.1 minor APIs. targetSdk stays 37.
+  compileSdk { version = release(37) { minorApiLevel = 2 } }
 
   defaultConfig {
     applicationId = "fi.nikosavola.bedtimetile"
@@ -50,10 +52,19 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
 
+  buildFeatures { compose = true }
+
   lint { abortOnError = true }
 }
 
 dependencies {
+  implementation(platform(libs.compose.bom))
+  implementation(libs.compose.material3)
+  implementation(libs.compose.ui)
+  implementation(libs.compose.ui.tooling.preview)
+  implementation(libs.androidx.activity.compose)
+  debugImplementation(libs.compose.ui.tooling)
+
   implementation(libs.androidx.appfunctions)
   ksp(libs.androidx.appfunctions.compiler)
   // The generated service is written against coroutines, which appfunctions only brings at runtime.
