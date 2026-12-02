@@ -1,0 +1,16 @@
+build/
+.gradle/
+.kotlin/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local-only symlink so Claude Code picks up AGENTS.md as project instructions
+/CLAUDE.md

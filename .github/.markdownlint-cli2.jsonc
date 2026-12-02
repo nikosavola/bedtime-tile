@@ -1,0 +1,7 @@
+{
+  "config": {
+    "default": true,
+    // Prose paragraphs are written one per line rather than hard-wrapped at a fixed column.
+    "MD013": false
+  }
+}

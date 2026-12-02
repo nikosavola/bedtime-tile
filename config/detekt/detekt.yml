@@ -1,0 +1,10 @@
+# Detekt configuration, on top of the default rule set. Each entry was added because detekt flagged
+# this codebase, not preemptively.
+comments:
+  active: true
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false

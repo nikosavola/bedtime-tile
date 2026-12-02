@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bedtime Tile</string>
+    <string name="tile_label">Bedtime</string>
+    <string name="tile_on">Dim, no haptics</string>
+    <string name="tile_off">Off</string>
+</resources>

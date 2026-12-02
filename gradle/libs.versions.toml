@@ -1,0 +1,13 @@
+[versions]
+agp = "9.5.3"
+
+# Gradle *plugin* versions; ktfmt is the formatting authority, ktlint and detekt the linters.
+ktfmt = "0.29.0"
+ktlint = "14.2.0"
+detekt = "2.0.0-alpha.7"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }

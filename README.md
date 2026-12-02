@@ -1,0 +1,54 @@
+# Bedtime Tile
+
+A Quick Settings tile for Android that gets the phone ready for bed in one tap. It turns on Extra Dim and turns off vibration and haptics. Tap it again in the morning and vibration comes back the way it was. Extra Dim stays as it is, so you can turn it off when you want.
+
+Android has a tile for Extra Dim but none for "Use vibration & haptics", and Do Not Disturb leaves touch and keyboard haptics on. The two settings live in different settings tables with different permissions, which is why no normal app can flip both. This one gets those permissions once over adb, and then works offline and across reboots. There is no background service. The tile only runs while the Quick Settings panel is open.
+
+Tested on a Pixel 8 Pro running Android 17.
+
+## Install
+
+You need the Android SDK, adb and [just](https://github.com/casey/just). Gradle fetches its own JDK 21.
+
+1. Turn on Developer options and Wireless debugging on the phone, or plug it in over USB.
+2. Pair and connect if you use Wireless debugging. `just pair <ip:port> <code>` takes the values from "Pair device with pairing code", then run `just connect`.
+3. Run `just setup`. It builds the app, installs it, grants the two permissions and adds the tile.
+
+If `adb devices` lists the phone twice, which happens with Wireless debugging, set `ANDROID_SERIAL` to one of them first. `just connect` prints the line to use.
+
+Without just, the setup is these commands after a `./gradlew :app:assembleDebug`.
+
+```sh
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant fi.nikosavola.bedtimetile android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set fi.nikosavola.bedtimetile WRITE_SETTINGS allow
+adb shell cmd statusbar add-tile fi.nikosavola.bedtimetile/.BedtimeTileService
+```
+
+You can turn Wireless debugging off afterwards. Keep Developer options itself on, because some phones drop adb-granted permissions when it is switched off.
+
+## What it changes
+
+| Setting | Table | Bedtime | Morning |
+| --- | --- | --- | --- |
+| `reduce_bright_colors_activated` (Extra Dim) | secure | 1 | left as it is |
+| `vibrate_on` (Use vibration & haptics) | system | 0 | value from before bed |
+| `haptic_feedback_enabled` (touch feedback) | system | 0 | value from before bed |
+
+Vibration strength levels are never touched.
+
+## Notes from Android 17
+
+These are what the phone did, and they differ from what most guides say.
+
+- Apps can't read hidden settings keys, even with `WRITE_SECURE_SETTINGS` granted and whatever the target SDK. The Extra Dim key is one of them, so the tile can't know what Extra Dim was before bed. That is why it leaves Extra Dim alone in the morning. The tile also keeps its own on/off state rather than reading it from the settings, so if you change these settings by hand while it is on, tap it twice to get back in sync.
+- Writing `keyboard_vibration_enabled` fails with "You cannot keep your settings in the secure settings" even with both grants, so the tile does not touch it.
+- With `vibrate_on=0`, `dumpsys vibrator_manager` reports touch feedback as off but keyboard feedback still at its old level. In AOSP the master switch blocks every vibration except accessibility ones, so the keyboard should be silent anyway. If yours still buzzes, set the keyboard's own vibration setting to the system default.
+
+## Development
+
+`just` lists the recipes. `just verify` runs the same checks as CI, and `just install-pre` sets up the [prek](https://prek.j178.dev) hooks. `just tap` and `just state` toggle the tile and print the settings from adb, which is handy for checking a change on a device.
+
+## License
+
+Apache-2.0
