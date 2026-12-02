@@ -7,7 +7,7 @@
 
 A Quick Settings tile for Android that gets the phone ready for bed in one tap. It turns on Extra Dim and turns off vibration and haptics. Tap it again in the morning and vibration comes back the way it was. Extra Dim stays as it is, so you can turn it off when you want.
 
-Android has a tile for Extra Dim but none for "Use vibration & haptics", and Do Not Disturb leaves touch and keyboard haptics on. The two settings live in different settings tables with different permissions, which is why no normal app can flip both. This one gets those permissions once over adb, and then works offline and across reboots. There is no background service. The tile only runs while the Quick Settings panel is open.
+Android has a tile for Extra Dim but none for "Use vibration & haptics", and Do Not Disturb leaves touch and keyboard haptics on. The two settings live in different settings tables with different permissions, which is why no normal app can flip both. This one asks for those permissions once, and then works offline and across reboots. Without the Extra Dim one it still turns vibration off. There is no background service. The tile only runs while the Quick Settings panel is open.
 
 Tested on a Pixel 8 Pro running Android 17.
 
@@ -17,30 +17,28 @@ On Android 16 and newer the app also offers three [AppFunctions](https://develop
 
 ## Install
 
-You need the Android SDK, adb and [just](https://github.com/casey/just). Gradle fetches its own JDK 21.
+1. Download the APK from the [latest release](https://github.com/nikosavola/bedtime-tile/releases/latest) and open it on the phone.
+2. Open Bedtime Tile. It shows what is allowed so far and helps with the rest.
+3. Tap "Open settings" and switch on "Modify system settings". That is enough for bedtime mode to turn vibration and haptics off.
+4. For Extra Dim, Android needs a permission that only a shell can grant. Run this once, either from a computer with adb, or on the phone itself with Wireless debugging and an app like [LADB](https://github.com/tytydraco/LADB) or Termux. The app has a button that copies it.
 
-1. Turn on Developer options and Wireless debugging on the phone, or plug it in over USB.
-2. Pair and connect if you use Wireless debugging. `just pair <ip:port> <code>` takes the values from "Pair device with pairing code", then run `just connect`.
-3. Run `just setup`. It builds the app, installs it, grants the two permissions and adds the tile.
+   ```sh
+   adb shell pm grant fi.nikosavola.bedtimetile android.permission.WRITE_SECURE_SETTINGS
+   ```
 
-If `adb devices` lists the phone twice, which happens with Wireless debugging, set `ANDROID_SERIAL` to one of them first. `just connect` prints the line to use.
+5. Tap "Add the tile", or add it by hand from the Quick Settings edit screen.
 
-Without just, the setup is these commands after a `./gradlew :app:assembleDebug`.
+Both permissions stay through reboots, and you can turn Wireless debugging off afterwards. Keep Developer options itself on, because some phones drop adb-granted permissions when it is switched off. Long-press the tile to get back to the setup screen.
 
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell pm grant fi.nikosavola.bedtimetile android.permission.WRITE_SECURE_SETTINGS
-adb shell appops set fi.nikosavola.bedtimetile WRITE_SETTINGS allow
-adb shell cmd statusbar add-tile fi.nikosavola.bedtimetile/.BedtimeTileService
-```
+### From source
 
-You can turn Wireless debugging off afterwards. Keep Developer options itself on, because some phones drop adb-granted permissions when it is switched off.
+You need the Android SDK, adb and [just](https://github.com/casey/just). Gradle fetches its own JDK 21. With the phone connected over USB or Wireless debugging, `just setup` builds the app, installs it, grants both permissions and adds the tile. `just pair <ip:port> <code>` and `just connect` handle Wireless debugging. If `adb devices` lists the phone twice, set `ANDROID_SERIAL` to one of them first. `just connect` prints the line to use.
 
 ## What it changes
 
 | Setting | Table | Bedtime | Morning |
 | --- | --- | --- | --- |
-| `reduce_bright_colors_activated` (Extra Dim) | secure | 1 | left as it is |
+| `reduce_bright_colors_activated` (Extra Dim) | secure | 1, if allowed | left as it is |
 | `vibrate_on` (Use vibration & haptics) | system | 0 | value from before bed |
 | `haptic_feedback_enabled` (touch feedback) | system | 0 | value from before bed |
 
