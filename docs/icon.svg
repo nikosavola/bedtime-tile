@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 108 108" role="img" aria-labelledby="title">
+  <title id="title">Bedtime Tile icon</title>
+  <rect width="108" height="108" rx="24" fill="#20244A"/>
+  <path d="M52.3 36.81A17.28 17.28 0 1 0 70.52 59.07A14.4 14.4 0 0 1 52.3 36.81Z" fill="#F2D7A0"/>
+  <path d="M74.78 42A24 24 0 0 1 74.78 66M33.22 66A24 24 0 0 1 33.22 42" fill="none" stroke="#8E95CC" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M79.98 39A30 30 0 0 1 79.98 69M28.02 69A30 30 0 0 1 28.02 39" fill="none" stroke="#8E95CC" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.55"/>
+</svg>

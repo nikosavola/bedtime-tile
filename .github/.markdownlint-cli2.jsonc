@@ -2,6 +2,8 @@
   "config": {
     "default": true,
     // Prose paragraphs are written one per line rather than hard-wrapped at a fixed column.
-    "MD013": false
+    "MD013": false,
+    // The README logo switches between light and dark with a <picture>, which markdown cannot express.
+    "MD033": false
   }
 }

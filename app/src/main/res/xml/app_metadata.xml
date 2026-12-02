@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What this app can do, for a system agent deciding whether to call it. -->
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:description="Bedtime mode for the phone: one switch that turns on Extra Dim and turns off vibration and haptics.
+    Reporting:
+    - Use 'getBedtimeStatus' to say whether bedtime mode is on, and whether vibration is on where Android lets the app read it.
+    Acting:
+    - Use 'setBedtimeMode' with enabled true or false when the user says which state they want.
+    - Use 'toggleBedtimeMode' only when the user asks to toggle without saying which way.
+    Constraints:
+    - Everything is reversible. Turning bedtime mode off restores vibration and haptics but leaves Extra Dim as it is.
+    - The app needs two permissions granted once over adb. Without them every change fails and says so in 'problem'."
+    appfn:displayDescription="@string/app_functions_description" />

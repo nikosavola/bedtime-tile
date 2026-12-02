@@ -1,4 +1,9 @@
-# Bedtime Tile
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="Bedtime Tile" width="450">
+  </picture>
+</h1>
 
 A Quick Settings tile for Android that gets the phone ready for bed in one tap. It turns on Extra Dim and turns off vibration and haptics. Tap it again in the morning and vibration comes back the way it was. Extra Dim stays as it is, so you can turn it off when you want.
 
