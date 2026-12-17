@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-A Quick Settings tile for Android that gets the phone ready for bed in one tap. It turns on Extra Dim and turns off vibration and haptics. Tap it again in the morning and vibration comes back the way it was. Extra Dim stays as it is, so you can turn it off when you want.
+A Quick Settings tile for Android that gets the phone ready for bed in one tap. It turns on Extra Dim and turns off vibration and haptics. Tap it again in the morning and vibration comes back the way it was and Extra Dim turns off.
 
 Android has a tile for Extra Dim but none for "Use vibration & haptics", and Do Not Disturb leaves touch and keyboard haptics on. The two settings live in different settings tables with different permissions, which is why no normal app can flip both. This one asks for those permissions once, and then works offline and across reboots. Without the Extra Dim one it still turns vibration off. There is no background service. The tile only runs while the Quick Settings panel is open.
 
@@ -38,7 +38,7 @@ You need the Android SDK, adb and [just](https://github.com/casey/just). Gradle 
 
 | Setting | Table | Bedtime | Morning |
 | --- | --- | --- | --- |
-| `reduce_bright_colors_activated` (Extra Dim) | secure | 1, if allowed | left as it is |
+| `reduce_bright_colors_activated` (Extra Dim) | secure | 1, if allowed | 0, if bedtime mode turned it on |
 | `vibrate_on` (Use vibration & haptics) | system | 0 | value from before bed |
 | `haptic_feedback_enabled` (touch feedback) | system | 0 | value from before bed |
 
@@ -48,7 +48,7 @@ Vibration strength levels are never touched.
 
 These are what the phone did, and they differ from what most guides say.
 
-- Apps can't read hidden settings keys, even with `WRITE_SECURE_SETTINGS` granted and whatever the target SDK. The Extra Dim key is one of them, so the tile can't know what Extra Dim was before bed. That is why it leaves Extra Dim alone in the morning. The tile also keeps its own on/off state rather than reading it from the settings, so if you change these settings by hand while it is on, tap it twice to get back in sync.
+- Apps can't read hidden settings keys, even with `WRITE_SECURE_SETTINGS` granted and whatever the target SDK. The Extra Dim key is one of them, so the tile can't know what Extra Dim was before bed. Turning bedtime mode off therefore turns Extra Dim off even if you had it on before. The tile also keeps its own on/off state rather than reading it from the settings, so if you change these settings by hand while it is on, tap it twice to get back in sync.
 - Writing `keyboard_vibration_enabled` fails with "You cannot keep your settings in the secure settings" even with both grants, so the tile does not touch it.
 - With `vibrate_on=0`, `dumpsys vibrator_manager` reports touch feedback as off but keyboard feedback still at its old level. In AOSP the master switch blocks every vibration except accessibility ones, so the keyboard should be silent anyway. If yours still buzzes, set the keyboard's own vibration setting to the system default.
 

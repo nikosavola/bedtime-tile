@@ -1,6 +1,6 @@
 # AGENTS.md - Bedtime Tile
 
-A Quick Settings `TileService` that turns on Extra Dim and turns off vibration and haptics, and restores vibration on the next tap, plus AppFunctions that read and change the same state. One module, `:app`, package `fi.nikosavola.bedtimetile`.
+A Quick Settings `TileService` that turns on Extra Dim and turns off vibration and haptics, and turns Extra Dim off and restores vibration on the next tap, plus AppFunctions that read and change the same state. One module, `:app`, package `fi.nikosavola.bedtimetile`.
 
 ## Rules
 
