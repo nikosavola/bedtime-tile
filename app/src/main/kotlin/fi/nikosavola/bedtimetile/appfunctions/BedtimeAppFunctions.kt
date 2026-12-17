@@ -70,9 +70,9 @@ abstract class BedtimeAppFunctions : AppFunctionService() {
    * Turns bedtime mode on or off.
    *
    * On turns off vibration and haptics, and turns on Extra Dim where the app is allowed to. Off
-   * brings vibration and haptics back to how they were and leaves Extra Dim as it is. Use this for
-   * "get my phone ready for bed", "turn on bedtime mode" or "turn vibration back on". Asking for
-   * the state it is already in changes nothing.
+   * brings vibration and haptics back to how they were, and turns Extra Dim off if bedtime mode
+   * turned it on. Use this for "get my phone ready for bed", "turn on bedtime mode" or "turn
+   * vibration back on". Asking for the state it is already in changes nothing.
    *
    * @param enabled true to turn bedtime mode on, false to turn it off.
    */

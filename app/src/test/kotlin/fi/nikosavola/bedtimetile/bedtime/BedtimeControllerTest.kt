@@ -86,11 +86,49 @@ class BedtimeControllerTest {
   }
 
   @Test
-  fun turningOffLeavesExtraDimAlone() {
+  fun turningOffTurnsExtraDimOff() {
     bedtime.set(true)
     bedtime.set(false)
 
+    assertEquals(0, device.extraDim)
+  }
+
+  @Test
+  fun turningOffLeavesExtraDimAloneWhenBedtimeDidNotDim() {
+    device.canDim = false
+    device.extraDim = 1
+    bedtime.set(true)
+    device.canDim = true
+
+    bedtime.set(false)
+
     assertEquals(1, device.extraDim)
+  }
+
+  @Test
+  fun losingTheShellGrantStillBringsVibrationBack() {
+    bedtime.set(true)
+    device.canDim = false
+
+    val outcome = bedtime.set(false)
+
+    assertEquals(Outcome(active = false, dimmed = false), outcome)
+    assertEquals(mapOf(VIBRATE to 1, HAPTIC to 1), device.vibration)
+  }
+
+  @Test
+  fun aRefusedWriteOnTheWayOffPutsBedtimeBack() {
+    bedtime.set(true)
+
+    listOf(HAPTIC, "extra_dim").forEach { key ->
+      device.refuse = { it == key }
+
+      val outcome = bedtime.set(false)
+
+      assertEquals(Outcome(active = true, dimmed = true, problem = Problem.Refused), outcome)
+      assertEquals(mapOf(VIBRATE to 0, HAPTIC to 0), device.vibration)
+      assertEquals(1, device.extraDim)
+    }
   }
 
   @Test

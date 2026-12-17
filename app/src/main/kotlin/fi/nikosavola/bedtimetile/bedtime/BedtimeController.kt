@@ -97,13 +97,22 @@ class BedtimeController(
     return null
   }
 
-  // Extra Dim stays as it is: apps can't read it on Android 17, so there is no baseline for it.
+  // A lost shell grant must not keep vibration from coming back, so Extra Dim is skipped then.
   private fun disable(saved: Saved): Problem? {
-    val problem = VIBRATION_KEYS.firstNotNullOfOrNull {
-      device.writeVibration(it, saved.baseline[it] ?: ON)
+    val undim = saved.dimmed && device.canDim()
+    val problem =
+      (if (undim) device.writeExtraDim(false) else null)
+        ?: VIBRATION_KEYS.firstNotNullOfOrNull {
+          device.writeVibration(it, saved.baseline[it] ?: ON)
+        }
+    if (problem != null) {
+      // Best effort: bedtime mode is still on, so the phone should match it.
+      VIBRATION_KEYS.forEach { device.writeVibration(it, 0) }
+      if (undim) device.writeExtraDim(true)
+      return problem
     }
-    if (problem == null) store.save(saved.copy(active = false, dimmed = false))
-    return problem
+    store.save(saved.copy(active = false, dimmed = false))
+    return null
   }
 
   private fun Saved.toOutcome(problem: Problem? = null) = Outcome(active, active && dimmed, problem)
